@@ -1,11 +1,11 @@
 {
   "name": "chi-merch",
   "private": true,
-  "version": "2.0.59",
+  "version": "2.0.60",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/sync-version.mjs && node scripts/sync-public-data.mjs && node scripts/generate-collection.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/verify-visible-copy.mjs && node scripts/sync-version.mjs && node scripts/sync-public-data.mjs && node scripts/generate-collection.mjs && tsc --noEmit && vite build",
     "version:sync": "node scripts/sync-version.mjs",
     "verify": "node scripts/verify-data-layout.mjs",
     "verify:version": "node scripts/verify-version-sync.mjs",
@@ -36,7 +36,8 @@
     "verify:ci-contract": "node scripts/verify-ci-contract.mjs",
     "verify:error-codes": "node scripts/verify-error-codes.mjs",
     "verify:worker-boundaries": "node scripts/verify-worker-boundaries.mjs",
-    "verify:worker-runtime": "node --test scripts/verify-worker-runtime.test.mjs"
+    "verify:worker-runtime": "node --test scripts/verify-worker-runtime.test.mjs",
+    "check:visible-copy": "node scripts/verify-visible-copy.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

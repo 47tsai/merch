@@ -142,7 +142,7 @@ function openDetail(chart: Chart): void {
   const modal = document.createElement('div');
   modal.className = 'statistics-detail';
   const mobile = window.matchMedia('(max-width: 700px)').matches;
-  modal.innerHTML = `<div class="statistics-detail-backdrop" data-stat-close></div><section class="chi-panel statistics-detail-dialog${mobile ? ' statistics-detail-dialog-mobile' : ''}" role="dialog" aria-modal="true" aria-labelledby="statistics-detail-title"><header class="statistics-detail-header"><div><span class="eyebrow">STATISTICS / DETAIL</span><h2 id="statistics-detail-title">${escapeHtml(chart.title)}</h2><p>${escapeHtml(chart.description)}</p></div><button type="button" class="chi-btn statistics-detail-close" data-stat-close aria-label="關閉詳細統計"><svg class="statistics-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg#x"></use></svg></button></header><div class="statistics-summary-grid">${chart.summary.map(item => `<div class="chi-stat statistics-summary-card"><span class="chi-stat__label">${escapeHtml(item.label)}</span><strong class="chi-stat__value">${escapeHtml(item.value)}</strong></div>`).join('')}</div><div class="statistics-large-chart statistics-large-chart-${escapeHtml(chart.id)}" style="--statistics-row-count:${chart.rows.length}">${chartSvg(chart, true)}</div>${detailTable(chart)}</section>`;
+  modal.innerHTML = `<div class="statistics-detail-backdrop" data-stat-close></div><section class="chi-panel statistics-detail-dialog${mobile ? ' statistics-detail-dialog-mobile' : ''}" role="dialog" aria-modal="true" aria-labelledby="statistics-detail-title"><header class="statistics-detail-header"><div><span class="eyebrow">STATISTICS / DETAIL</span><h2 id="statistics-detail-title">${escapeHtml(chart.title)}</h2>${chart.description ? `<p>${escapeHtml(chart.description)}</p>` : ''}</div><button type="button" class="chi-btn statistics-detail-close" data-stat-close aria-label="關閉詳細統計"><svg class="statistics-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/icons.svg#x"></use></svg></button></header><div class="statistics-summary-grid">${chart.summary.map(item => `<div class="chi-stat statistics-summary-card"><span class="chi-stat__label">${escapeHtml(item.label)}</span><strong class="chi-stat__value">${escapeHtml(item.value)}</strong></div>`).join('')}</div><div class="statistics-large-chart statistics-large-chart-${escapeHtml(chart.id)}" style="--statistics-row-count:${chart.rows.length}">${chartSvg(chart, true)}</div>${detailTable(chart)}</section>`;
   document.body.appendChild(modal);
   document.body.classList.add('statistics-detail-open');
   const close = () => { modal.remove(); document.body.classList.remove('statistics-detail-open'); document.removeEventListener('keydown', keydown); };
@@ -184,7 +184,7 @@ function render(charts: Chart[], years: number[]): void {
         <div class="statistics-chart-title-group">
           <span class="statistics-chart-kicker">COLLECTION INSIGHT</span>
           <h3>${escapeHtml(chart.title)}</h3>
-          <p>${escapeHtml(chart.description)}</p>
+          ${chart.description ? `<p>${escapeHtml(chart.description)}</p>` : ''}
         </div>
         ${yearControl}
       </header>

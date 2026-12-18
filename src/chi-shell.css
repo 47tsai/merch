@@ -200,3 +200,20 @@ svg.fa-inline {
     padding-bottom: 100px;
   }
 }
+
+/* 4. chi-system v2.0.0（釘 cafb978）：金色只給關鍵統計數字、卡片格站色 hover。
+ * 深色主色跟站色走（merch 深色 accent/accent-tech #A8A2E4、淺色 #584CCC，
+ * 由 vendored tokens.css 的 data-chi-brand="merch" 提供，不在此寫死）。
+ * 密度 data-chi-density="data" 在 index.html。手機導覽例外不變（見上）。 */
+.home-page .home-stat-card .chi-stat__value,
+.statistics-page .statistics-overview-card .chi-stat__value,
+.statistics-summary-card .chi-stat__value {
+  color: var(--chi-color-gold);
+  font-variant-numeric: tabular-nums;
+}
+.card-grid .item-card {
+  border-radius: var(--chi-advanced-grid-card-radius);
+}
+.card-grid .item-card:hover {
+  border-color: var(--chi-color-accent);
+}
